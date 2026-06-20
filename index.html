@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NayePankh Foundation Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+header{
+    background:#2c7a7b;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:25px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    color:#2c7a7b;
+    margin-bottom:10px;
+}
+
+.chart-box{
+    width:90%;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.report-section{
+    text-align:center;
+    padding:20px;
+}
+
+button{
+    padding:12px 25px;
+    background:#2c7a7b;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1f5c5d;
+}
+
+#report{
+    margin-top:20px;
+    background:white;
+    width:90%;
+    margin-left:auto;
+    margin-right:auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+footer{
+    text-align:center;
+    background:#2c7a7b;
+    color:white;
+    padding:15px;
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>NayePankh Foundation Data Analytics Dashboard</h1>
+</header>
+
+<section class="cards">
+
+    <div class="card">
+        <h2>850</h2>
+        <p>Total Volunteers</p>
+    </div>
+
+    <div class="card">
+        <h2>₹2,50,000</h2>
+        <p>Total Donations</p>
+    </div>
+
+    <div class="card">
+        <h2>45</h2>
+        <p>Events Conducted</p>
+    </div>
+
+    <div class="card">
+        <h2>3200</h2>
+        <p>Beneficiaries Supported</p>
+    </div>
+
+</section>
+
+<div class="chart-box">
+    <h2>Volunteer Growth Trend</h2>
+    <canvas id="volunteerChart"></canvas>
+</div>
+
+<div class="chart-box">
+    <h2>Donation Distribution</h2>
+    <canvas id="donationChart"></canvas>
+</div>
+
+<section class="report-section">
+    <button onclick="generateReport()">
+        Generate Analytics Report
+    </button>
+
+    <div id="report"></div>
+</section>
+
+<footer>
+    <p>© 2026 NayePankh Foundation Analytics Dashboard</p>
+</footer>
+
+<script>
+
+// Volunteer Growth Chart
+
+new Chart(document.getElementById("volunteerChart"),{
+    type:"line",
+
+    data:{
+        labels:["Jan","Feb","Mar","Apr","May","Jun"],
+
+        datasets:[{
+            label:"Volunteers",
+            data:[120,180,250,320,420,520],
+            borderColor:"#2c7a7b",
+            backgroundColor:"rgba(44,122,123,0.2)",
+            fill:true,
+            tension:0.4
+        }]
+    }
+});
+
+
+// Donation Distribution Chart
+
+new Chart(document.getElementById("donationChart"),{
+    type:"pie",
+
+    data:{
+        labels:[
+            "Education",
+            "Healthcare",
+            "Food Support",
+            "Skill Training"
+        ],
+
+        datasets:[{
+            data:[
+                70000,
+                50000,
+                40000,
+                90000
+            ],
+
+            backgroundColor:[
+                "#2c7a7b",
+                "#4299e1",
+                "#48bb78",
+                "#ed8936"
+            ]
+        }]
+    }
+});
+
+
+// Automated Report
+
+function generateReport(){
+
+    document.getElementById("report").innerHTML = `
+
+    <h2>Monthly Analytics Report</h2>
+    <br>
+
+    <p><b>Total Volunteers:</b> 850</p>
+    <p><b>Total Donations:</b> ₹2,50,000</p>
+    <p><b>Total Events:</b> 45</p>
+    <p><b>Total Beneficiaries:</b> 3200</p>
+
+    <br>
+
+    <p><b>Volunteer Growth:</b> +18%</p>
+    <p><b>Donation Growth:</b> +22%</p>
+    <p><b>Most Supported Program:</b> Skill Training</p>
+    <p><b>Recommendation:</b> Increase awareness campaigns to attract more volunteers and donors.</p>
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
